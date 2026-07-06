@@ -1,0 +1,22 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  optimizeDeps: {
+    exclude: ['lucide-react'],
+  },
+  server: {
+    proxy: {
+      '/HR/api': {
+        target: 'http://localhost',
+        changeOrigin: true,
+      },
+      '/HR/uploads': {
+        target: 'http://localhost',
+        changeOrigin: true,
+      },
+    },
+  },
+});
